@@ -15,8 +15,11 @@ BOARD_DTBO_CFG              := $(DEVICE_PATH)/dtboimg.cfg
 
 # Kernel modules (list from stock vendor/lib/modules/modules.load)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
-BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
-RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD)
+# Recovery must not load any kernel modules: the offline-charging path boots
+# the recovery partition, and the very first module init jump was the crash
+# surface of the charger bootloop. Everything needed is built into the kernel.
+BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD :=
+RECOVERY_KERNEL_MODULES :=
 
 BOARD_NAME := SRPUA05O009
 
