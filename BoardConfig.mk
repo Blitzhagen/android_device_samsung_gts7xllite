@@ -13,11 +13,10 @@ DEVICE_PATH := device/samsung/gts7xllite
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_DTBO_CFG              := $(DEVICE_PATH)/dtboimg.cfg
 
-# Kernel modules (list from stock vendor/lib/modules/modules.load)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
-# Recovery must not load any kernel modules: the offline-charging path boots
-# the recovery partition, and the very first module init jump was the crash
-# surface of the charger bootloop. Everything needed is built into the kernel.
+# No kernel modules at all: nothing functional was ever loaded from them
+# (the stock .ko blobs don't match the source-built kernel and their only
+# consumer was debug/broadcast-legacy drivers). The vendor/lib/modules dir
+# and the modules.load mechanism are gone; everything is built in.
 BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD :=
 RECOVERY_KERNEL_MODULES :=
 
