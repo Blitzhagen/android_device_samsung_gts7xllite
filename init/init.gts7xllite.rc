@@ -173,9 +173,12 @@ on post-fs-data && property:ro.csc.sales_code=TMK
 on property:sys.boot_completed=1
     start init_lid_behavior
 
+# seclabel is required: init cannot exec /system/bin/sh (shell_exec) into the
+# shell domain on its own — without it the service start is denied.
 service init_lid_behavior /system/bin/sh -c "v=$(settings get global lid_behavior_seeded) && [ $v != 1 ] && settings put global lid_behavior 1 && settings put global lid_behavior_seeded 1"
     class late_start
     user shell
     group shell
+    seclabel u:r:shell:s0
     disabled
     oneshot
