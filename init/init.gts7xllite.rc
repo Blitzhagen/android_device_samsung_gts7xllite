@@ -163,3 +163,17 @@ on post-fs-data && property:ro.csc.sales_code=TMK
     mount none /mnt/temp/priv-app/SprintHub /system/carrier/priv-app/SprintHub bind
     umount /mnt/temp
     rmdir /mnt/temp
+
+# Seed lid behavior once: magnetic cover should suspend the device. The
+# Settings.Global.LID_BEHAVIOR value is only created from config_lidControlsSleep
+# when the settings database is first built; devices that already have their
+# settings would otherwise keep LID_BEHAVIOR_NONE forever.
+on property:sys.boot_completed=1
+    start init_lid_behavior
+
+service init_lid_behavior /system/bin/sh -c "v=$(settings get global lid_behavior) && [ $v = null ] && settings put global lid_behavior 1"
+    class late_start
+    user shell
+    group shell
+    disabled
+    oneshot

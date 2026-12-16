@@ -60,14 +60,6 @@
         <item>1000</item>
         <item>2000</item>
         <item>2999</item>
-        <item>3000</item>
-        <item>4000</item>
-        <item>5000</item>
-        <item>6000</item>
-        <item>7000</item>
-        <item>8000</item>
-        <item>9000</item>
-        <item>10000</item>
         <item>20000</item>
         <item>40000</item>
     </integer-array>
@@ -368,7 +360,7 @@
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>0</item>
+        <item>12</item>
         <item>17</item>
         <item>25</item>
         <item>30</item>
@@ -720,5 +712,14 @@
     <!-- If true, the display will be shifted around in ambient mode.
          Disabled: meaningless without doze/AOD. -->
     <bool name="config_enableBurnInProtection">false</bool>
+
+    <!-- Enable automatic brightness via the Capella VEML3235 ALS
+         (overrides sm7225-common's disabled flag). -->
+    <bool name="config_automatic_brightness_available">true</bool>
+
+    <!-- Magnetic flip cover: hall IC now reports SW_LID, let it
+         sleep/wake and lock the display. -->
+    <bool name="config_lidControlsScreenLock">true</bool>
+    <bool name="config_lidControlsSleep">true</bool>
 
 </resources>
