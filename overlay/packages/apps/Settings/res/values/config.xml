@@ -26,4 +26,7 @@
     <!-- We ship CellBroadcastAppPlatform (com.android.cellbroadcastreceiver),
          not the updatable module (com.android.cellbroadcastreceiver.module). -->
     <string name="config_cell_broadcast_receiver_package" translatable="false">com.android.cellbroadcastreceiver</string>
+
+    <!-- SM-T736B has a fixed 60 Hz LCD panel -->
+    <bool name="config_show_smooth_display">false</bool>
 </resources>
