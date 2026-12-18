@@ -25,7 +25,7 @@ PRODUCT_COPY_FILES += \
 # System props — vendor.prop can't carry the lineage.* namespace (init
 # drops non-vendor/* props from /vendor/build.prop).
 PRODUCT_SYSTEM_PROPERTIES += \
-    lineage.updater.uri=https://raw.githubusercontent.com/Blitzhagen/ota/main/{device}.json
+    lineage.updater.uri=https://raw.githubusercontent.com/Blitzhagen/ota/main/{device}-{incr}.json
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 1600
