@@ -18,6 +18,10 @@ $(call inherit-product, device/samsung/gts7xllite/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
 
+# No NFC hardware: drop the AOSP NFC stack pulled in by the base products
+# (generic_system/base_system). Must run after all inherit-product calls.
+PRODUCT_PACKAGES := $(filter-out NfcNci Tag com.android.nfc_extras framework-nfc,$(PRODUCT_PACKAGES))
+
 # Uncompressed APEXes (capex needs /data/apex/decompressed on first boot)
 PRODUCT_COMPRESSED_APEX := false
 

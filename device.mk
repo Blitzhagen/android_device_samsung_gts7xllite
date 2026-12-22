@@ -39,8 +39,7 @@ PRODUCT_PACKAGES += \
     init.gts7xllite.rc
 
 PRODUCT_PACKAGES += \
-    WifiResDevice \
-    gts7xllite_no_nfc
+    WifiResDevice
 
 # Sensors
 PRODUCT_COPY_FILES += \
